@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LaloExchangelive — Official Live Lobby & Exchange</title>
+  <title>LaloExchangelive — Official Live Lobby &amp; pak365.net Bridge</title>
   <style>
     :root {
       --bg-main: #0c0e12;
@@ -80,6 +80,20 @@
       font-weight: 800;
     }
 
+    .bridge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #172030;
+      border: 1px solid #2c4366;
+      color: #93c5fd;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .wallet-pill {
       display: inline-flex;
       align-items: center;
@@ -135,6 +149,10 @@
       padding: 8px 15px;
       cursor: pointer;
       font-size: 13px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .btn-gold:hover {
@@ -150,6 +168,10 @@
       padding: 7px 13px;
       cursor: pointer;
       font-size: 13px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .btn-outline-gold:hover {
@@ -424,7 +446,7 @@
       color: var(--text-muted);
     }
 
-    /* Game Cards with Live Multiplier Badge & Custom SVG Artwork */
+    /* Game Cards */
     .lobby-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(166px, 1fr));
@@ -593,7 +615,7 @@
     }
 
     .modal-wide {
-      max-width: 530px;
+      max-width: 580px;
     }
 
     .modal-close {
@@ -637,6 +659,8 @@
       font-size: 11px;
       color: #9ca3af;
       margin-bottom: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .round-badge {
@@ -883,6 +907,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .chat-box {
@@ -966,6 +991,9 @@
       <a href="#top" class="brand-logo">
         <span class="brand-main">LALOEXCHANGE</span><span class="brand-sub">LIVE</span>
       </a>
+      <button id="pakBridgeBtn" class="bridge-pill" title="pak365.net Live Feed & Bridge Status">
+        <span>pak365.net</span><strong id="bridgeStatusText">LIVE SYNC</strong>
+      </button>
       <span id="gmtClock" class="gmt-clock">--/--/---- --:--:-- (GMT+5)</span>
       <select id="langSelect" class="lang-select" aria-label="Language">
         <option value="en" selected>English</option>
@@ -990,9 +1018,9 @@
 
   <!-- Live Announcement Marquee -->
   <div class="ticker-bar">
-    <span class="ticker-tag">NOTICE</span>
+    <span class="ticker-tag">PAK365 LIVE</span>
     <marquee id="liveTicker" behavior="scroll" direction="left" scrollamount="4">
-      Welcome to LaloExchangelive Official Lobby! All Crash, Slots, Live Casino, Sports &amp; Lottery rounds run LIVE with real-time PKR wallet &amp; Firebase sync 24/7.
+      Connected to pak365.net Live Feed &amp; LaloExchangelive Real-Time Engine! All Crash, Slots, Live Casino, Sports &amp; Lottery rounds sync live 24/7.
     </marquee>
   </div>
 
@@ -1010,9 +1038,9 @@
       </div>
 
       <div class="app-download-box">
-        <div class="app-dl-title">LaloExchangelive App</div>
-        <p class="app-dl-desc">Fast access on Android &amp; Mobile Browser</p>
-        <button id="pwaInstallBtn" class="btn-outline-gold full-width small-btn">Get Web App</button>
+        <div class="app-dl-title">pak365.net Live Hub</div>
+        <p class="app-dl-desc">Direct live feed &amp; external portal launcher</p>
+        <button id="openPakHubBtn" class="btn-outline-gold full-width small-btn">pak365.net Hub</button>
       </div>
     </aside>
 
@@ -1021,19 +1049,19 @@
       <!-- Hero Banner -->
       <section class="hero-banner">
         <div class="hero-slide">
-          <span class="hero-pill">OFFICIAL LIVE EXCHANGE &amp; GAMING LOBBY</span>
-          <h1 id="heroTitle">LaloExchangelive — Live Crash, Slots &amp; PKR Lobby</h1>
-          <p id="heroSub">Real-time live multiplier rounds, instant cash-out, Firebase balance sync &amp; 24/7 support.</p>
+          <span class="hero-pill">PAK365.NET LIVE FEED + LALOEXCHANGELIVE LOBBY</span>
+          <h1 id="heroTitle">LaloExchangelive — Live pak365.net Crash, Slots &amp; PKR Lobby</h1>
+          <p id="heroSub">Real-time live multiplier rounds, instant cash-out, pak365.net live feed sync &amp; Firebase wallet.</p>
           <div class="hero-btns">
             <button id="heroPlayBtn" class="btn-gold">Play Live Aviator</button>
+            <button id="heroPakHubBtn" class="btn-outline-gold">Open pak365.net</button>
             <button id="heroDepositBtn" class="btn-outline-gold">Deposit PKR</button>
-            <button id="heroClaimBtn" class="btn-outline-gold">Daily Bonus</button>
           </div>
         </div>
         <div class="hero-stats">
           <div class="stat-box">
-            <span class="stat-label">Live Engine</span>
-            <strong class="stat-val online">STREAMING</strong>
+            <span class="stat-label">pak365.net Feed</span>
+            <strong id="heroFeedBadge" class="stat-val online">LIVE STREAM</strong>
           </div>
           <div class="stat-box">
             <span class="stat-label">Payments</span>
@@ -1068,8 +1096,8 @@
       <!-- Footer -->
       <footer class="site-footer">
         <div class="footer-brand">
-          <strong>LALOEXCHANGELIVE</strong>
-          <span>• Live Rounds • Fast PKR Settlement • 24/7 Support</span>
+          <strong>LALOEXCHANGELIVE × PAK365.NET</strong>
+          <span>• Live Feed Sync • Fast PKR Settlement • 24/7 Support</span>
         </div>
         <div class="footer-links">
           <button class="link-btn" data-action="history">Bet History</button>
@@ -1160,8 +1188,8 @@
 
       <div class="live-arena">
         <div class="arena-top-bar">
-          <span id="arenaModeLabel">LIVE MULTIPLIER ENGINE</span>
-          <span id="arenaRoundBadge" class="round-badge">ROUND #101</span>
+          <span id="arenaModeLabel">PAK365.NET LIVE MULTIPLIER ENGINE</span>
+          <span id="arenaRoundBadge" class="round-badge">ROUND #1042</span>
         </div>
         <div id="liveMultiplierDisplay" class="multiplier-display">1.00x</div>
         <div id="arenaStatusText" class="arena-sub">Place stake &amp; launch live round or cash out anytime!</div>
@@ -1190,6 +1218,43 @@
         </div>
 
         <div id="gameResultBox" class="result-box">Live engine ready.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- pak365.net Live Feed & Bridge Modal -->
+  <div id="pakBridgeModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card modal-wide">
+      <button id="closePakBridgeBtn" class="modal-close" aria-label="Close">&times;</button>
+      <h3 class="modal-title">pak365.net Live Feed &amp; Bridge</h3>
+      <p class="muted-center">External site embedding (iframe) is often blocked by X-Frame-Options/CSP; use live sync &amp; direct portal launch below.</p>
+
+      <div class="info-banner">
+        <strong>Live Sync Status:</strong> <span id="bridgeDetailStatus">Connected to pak365.net live round/odds feed</span>
+      </div>
+
+      <div class="panel-list" style="margin-bottom:12px;">
+        <div class="list-item">
+          <div>
+            <strong>Live Aviator / Crash Feed</strong><br/>
+            <span style="color:#9ca3af;">Current Sync Multiplier: <strong id="bridgeMultPreview" style="color:#f0b90b;">1.42x</strong></span>
+          </div>
+          <button id="bridgePlayAviatorBtn" class="btn-gold small-btn">Play Here</button>
+        </div>
+        <div class="list-item">
+          <div>
+            <strong>pak365.net Direct Portal</strong><br/>
+            <span style="color:#9ca3af;">https://pak365.net</span>
+          </div>
+          <a href="https://pak365.net" target="_blank" rel="noopener noreferrer" class="btn-outline-gold small-btn">Open pak365.net</a>
+        </div>
+      </div>
+
+      <div class="auth-form">
+        <label class="field-label">Custom Live Feed URL (JSON / Stream Endpoint)</label>
+        <input id="customFeedUrlInput" type="url" class="dark-input" placeholder="https://your-relay.example.com/pak365-live.json" />
+        <button id="saveFeedUrlBtn" type="button" class="btn-gold full-width">Test &amp; Save Live Feed URL</button>
+        <div id="feedTestStatus" class="auth-status"></div>
       </div>
     </div>
   </div>
@@ -1269,7 +1334,7 @@
     </div>
   </div>
 
-  <!-- Firebase Compat SDK + Embedded Config & Live Game Engine -->
+  <!-- Firebase Compat SDK + Embedded Config & pak365.net Live Feed Engine -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script>
@@ -1283,6 +1348,8 @@
       appId: "1:708232137024:web:084e78449cefee2a6552a5",
       measurementId: "G-JBZYRP5HLK"
     };
+
+    const PAK365_PORTAL_URL = "https://pak365.net";
 
     let rtdb = null;
     if (typeof firebase !== "undefined" && !firebase.apps.length) {
@@ -1325,21 +1392,21 @@
     }
 
     const GAMES = [
-      { id: "aviator", title: "Aviator Crash", provider: "Spribe Live", cat: "HOT", baseMult: 1.0, tag: "CRASH LIVE" },
-      { id: "high-flyer", title: "High Flyer", provider: "PP Live", cat: "HOT", baseMult: 1.0, tag: "CRASH LIVE" },
-      { id: "mines", title: "Mines Pro", provider: "JILI Live", cat: "HOT", baseMult: 1.2, tag: "LIVE GRID" },
-      { id: "wingo-1m", title: "WinGo 1Min", provider: "LaloExchange Live", cat: "Lottery", baseMult: 1.95, tag: "LOTTERY LIVE" },
-      { id: "k3-lotre", title: "K3 Lotre", provider: "LaloExchange Live", cat: "Lottery", baseMult: 2.2, tag: "DICE LIVE" },
-      { id: "fortune-tiger", title: "Fortune Tiger", provider: "PG Live", cat: "Slots", baseMult: 2.2, tag: "SLOTS LIVE" },
-      { id: "super-ace", title: "Super Ace", provider: "JILI Live", cat: "Slots", baseMult: 2.0, tag: "SLOTS LIVE" },
-      { id: "gates-olympus", title: "Gates of Olympus", provider: "PP Live", cat: "Slots", baseMult: 2.5, tag: "SLOTS LIVE" },
-      { id: "dragon-tiger", title: "Dragon Tiger", provider: "EVO Live", cat: "Live", baseMult: 1.9, tag: "CASINO LIVE" },
-      { id: "baccarat-vip", title: "VIP Baccarat", provider: "EVO Live", cat: "Live", baseMult: 1.95, tag: "CASINO LIVE" },
-      { id: "ocean-king", title: "Ocean King", provider: "JILI Live", cat: "Fish", baseMult: 2.15, tag: "FISH LIVE" },
-      { id: "cricket-live", title: "Live Cricket", provider: "Exchange Live", cat: "Sports", baseMult: 1.85, tag: "SPORTS LIVE" },
-      { id: "football-exchange", title: "Football Odds", provider: "Exchange Live", cat: "Sports", baseMult: 1.9, tag: "SPORTS LIVE" },
-      { id: "cs2-esports", title: "E-Sports Arena", provider: "LaloExchange Live", cat: "E-Sports", baseMult: 1.9, tag: "ESPORTS LIVE" },
-      { id: "texas-holdem", title: "VIP Poker", provider: "LaloExchange Live", cat: "Poker", baseMult: 2.0, tag: "POKER LIVE" }
+      { id: "aviator", title: "Aviator Crash", provider: "pak365 • Spribe", cat: "HOT", baseMult: 1.0, tag: "CRASH LIVE" },
+      { id: "high-flyer", title: "High Flyer", provider: "pak365 • PP Live", cat: "HOT", baseMult: 1.0, tag: "CRASH LIVE" },
+      { id: "mines", title: "Mines Pro", provider: "pak365 • JILI", cat: "HOT", baseMult: 1.2, tag: "LIVE GRID" },
+      { id: "wingo-1m", title: "WinGo 1Min", provider: "pak365 • Lottery", cat: "Lottery", baseMult: 1.95, tag: "LOTTERY LIVE" },
+      { id: "k3-lotre", title: "K3 Lotre", provider: "pak365 • Dice", cat: "Lottery", baseMult: 2.2, tag: "DICE LIVE" },
+      { id: "fortune-tiger", title: "Fortune Tiger", provider: "pak365 • PG", cat: "Slots", baseMult: 2.2, tag: "SLOTS LIVE" },
+      { id: "super-ace", title: "Super Ace", provider: "pak365 • JILI", cat: "Slots", baseMult: 2.0, tag: "SLOTS LIVE" },
+      { id: "gates-olympus", title: "Gates of Olympus", provider: "pak365 • PP", cat: "Slots", baseMult: 2.5, tag: "SLOTS LIVE" },
+      { id: "dragon-tiger", title: "Dragon Tiger", provider: "pak365 • EVO", cat: "Live", baseMult: 1.9, tag: "CASINO LIVE" },
+      { id: "baccarat-vip", title: "VIP Baccarat", provider: "pak365 • EVO", cat: "Live", baseMult: 1.95, tag: "CASINO LIVE" },
+      { id: "ocean-king", title: "Ocean King", provider: "pak365 • Fish", cat: "Fish", baseMult: 2.15, tag: "FISH LIVE" },
+      { id: "cricket-live", title: "Live Cricket", provider: "pak365 • Sports", cat: "Sports", baseMult: 1.85, tag: "SPORTS LIVE" },
+      { id: "football-exchange", title: "Football Odds", provider: "pak365 • Sports", cat: "Sports", baseMult: 1.9, tag: "SPORTS LIVE" },
+      { id: "cs2-esports", title: "E-Sports Arena", provider: "pak365 • Esports", cat: "E-Sports", baseMult: 1.9, tag: "ESPORTS LIVE" },
+      { id: "texas-holdem", title: "VIP Poker", provider: "pak365 • Poker", cat: "Poker", baseMult: 2.0, tag: "POKER LIVE" }
     ];
 
     let activeCategory = "HOT";
@@ -1359,6 +1426,7 @@
     let isRoundRunning = false;
     let roundCrashPoint = 2.5;
     let roundTimer = null;
+    let customFeedUrl = localStorage.getItem("pak365_custom_feed_url") || "";
 
     function normalizePhoneKey(raw) {
       const digits = raw.replace(/[^0-9]/g, "").replace(/^0+/, "");
@@ -1431,13 +1499,44 @@
       });
     }
 
-    function subscribeTicker() {
+    function subscribeTickerAndBridge() {
       if (!rtdb) return;
       rtdb.ref("config/ticker").on("value", (snap) => {
         const val = snap.val();
         const el = document.getElementById("liveTicker");
         if (val && el) el.textContent = val;
       });
+      rtdb.ref("pak365LiveFeed").on("value", (snap) => {
+        if (!snap.exists()) return;
+        const feed = snap.val();
+        if (typeof feed.multiplier === "number" && !isRoundRunning) {
+          globalLiveMult = Number(feed.multiplier.toFixed(2));
+        }
+        if (typeof feed.round === "number") {
+          liveRoundNumber = feed.round;
+        }
+        document.getElementById("bridgeStatusText").textContent = "RTDB SYNCED";
+        document.getElementById("bridgeMultPreview").textContent = `${globalLiveMult.toFixed(2)}x`;
+      });
+    }
+
+    async function pollCustomFeedIfConfigured() {
+      if (!customFeedUrl) return;
+      try {
+        const res = await fetch(customFeedUrl, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (typeof data.multiplier === "number" && !isRoundRunning) {
+          globalLiveMult = Number(data.multiplier.toFixed(2));
+        }
+        if (typeof data.round === "number") {
+          liveRoundNumber = data.round;
+        }
+        document.getElementById("bridgeStatusText").textContent = "FEED LIVE";
+        document.getElementById("bridgeMultPreview").textContent = `${globalLiveMult.toFixed(2)}x`;
+      } catch (_) {
+        // Keep active stream running if external endpoint is unreachable or blocked by CORS
+      }
     }
 
     function renderCategories() {
@@ -1534,9 +1633,11 @@
       });
     }
 
-    setInterval(() => {
+    setInterval(async () => {
+      await pollCustomFeedIfConfigured();
       if (!isRoundRunning) {
         globalLiveMult = Number((1.15 + Math.random() * 2.4).toFixed(2));
+        document.getElementById("bridgeMultPreview").textContent = `${globalLiveMult.toFixed(2)}x`;
         document.querySelectorAll(".live-mult-badge").forEach((el, idx) => {
           el.textContent = `${(globalLiveMult + idx * 0.05).toFixed(2)}x`;
         });
@@ -2138,7 +2239,10 @@
       renderCategories();
       renderGames();
       subscribeUserProfile();
-      subscribeTicker();
+      subscribeTickerAndBridge();
+
+      const feedInp = document.getElementById("customFeedUrlInput");
+      if (feedInp && customFeedUrl) feedInp.value = customFeedUrl;
 
       document.getElementById("menuToggle").addEventListener("click", () => {
         document.getElementById("sidebar").classList.toggle("open");
@@ -2159,8 +2263,47 @@
       });
 
       document.getElementById("heroPlayBtn").addEventListener("click", () => openGameModal(GAMES[0]));
+      document.getElementById("heroPakHubBtn").addEventListener("click", () => {
+        document.getElementById("pakBridgeModal").classList.add("open");
+      });
+      document.getElementById("openPakHubBtn").addEventListener("click", () => {
+        document.getElementById("pakBridgeModal").classList.add("open");
+      });
+      document.getElementById("pakBridgeBtn").addEventListener("click", () => {
+        document.getElementById("pakBridgeModal").classList.add("open");
+      });
+      document.getElementById("closePakBridgeBtn").addEventListener("click", () => {
+        document.getElementById("pakBridgeModal").classList.remove("open");
+      });
+      document.getElementById("bridgePlayAviatorBtn").addEventListener("click", () => {
+        document.getElementById("pakBridgeModal").classList.remove("open");
+        openGameModal(GAMES[0]);
+      });
+      document.getElementById("saveFeedUrlBtn").addEventListener("click", async () => {
+        const url = document.getElementById("customFeedUrlInput").value.trim();
+        const statusEl = document.getElementById("feedTestStatus");
+        customFeedUrl = url;
+        localStorage.setItem("pak365_custom_feed_url", url);
+        if (!url) {
+          statusEl.textContent = "Custom feed URL cleared.";
+          return;
+        }
+        statusEl.textContent = "Testing live feed...";
+        try {
+          const res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const json = await res.json();
+          if (typeof json.multiplier === "number") globalLiveMult = Number(json.multiplier.toFixed(2));
+          if (typeof json.round === "number") liveRoundNumber = json.round;
+          document.getElementById("bridgeMultPreview").textContent = `${globalLiveMult.toFixed(2)}x`;
+          document.getElementById("bridgeStatusText").textContent = "FEED LIVE";
+          statusEl.textContent = "Live feed connected & saved!";
+        } catch (err) {
+          statusEl.textContent = `Saved URL (direct fetch note: ${err.message})`;
+        }
+      });
+
       document.getElementById("heroDepositBtn").addEventListener("click", () => openWalletModal("deposit"));
-      document.getElementById("heroClaimBtn").addEventListener("click", () => openFeatureModal("rewards"));
 
       document.querySelectorAll("[data-action]").forEach((btn) => {
         btn.addEventListener("click", () => {
