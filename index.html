@@ -3,16 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GlobalTrade — Trader Portal</title>
+  <title>GlobalTrade — Live Market Portal</title>
   <style>
     :root {
       --bg-dark: #060a13;
-      --bg-panel: rgba(11, 19, 35, 0.85);
+      --bg-panel: rgba(11, 19, 35, 0.88);
       --border-subtle: rgba(148, 163, 184, 0.18);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --accent: #10b981;
       --accent-hover: #059669;
+      --admin-accent: #f59e0b;
+      --admin-hover: #d97706;
       --bull: #22c55e;
       --bear: #ef4444;
     }
@@ -113,7 +115,7 @@
       margin: 0 auto;
       padding: 10px 18px;
       border-radius: 999px;
-      background: rgba(10, 16, 30, 0.75);
+      background: rgba(10, 16, 30, 0.8);
       border: 1px solid var(--border-subtle);
       backdrop-filter: blur(12px);
       font-size: 12.5px;
@@ -156,26 +158,9 @@
     .up { color: var(--bull); font-weight: 600; }
     .down { color: var(--bear); font-weight: 600; }
 
-    .admin-link-btn {
-      text-decoration: none;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #fbbf24;
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.32);
-      transition: all 0.2s ease;
-    }
-
-    .admin-link-btn:hover {
-      background: rgba(245, 158, 11, 0.24);
-    }
-
-    /* Login Box */
     .auth-container {
       width: 100%;
-      max-width: 430px;
+      max-width: 440px;
       margin: 28px auto;
       background: var(--bg-panel);
       border: 1px solid var(--border-subtle);
@@ -183,21 +168,6 @@
       padding: 28px;
       backdrop-filter: blur(18px);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-    }
-
-    .mode-pill {
-      display: inline-flex;
-      align-items: center;
-      font-size: 11.5px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.14);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.28);
-      margin-bottom: 10px;
     }
 
     .card-header h1 {
@@ -210,11 +180,11 @@
       font-size: 13.5px;
       color: var(--text-muted);
       line-height: 1.45;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .form-group {
-      margin-bottom: 16px;
+      margin-bottom: 15px;
     }
 
     label {
@@ -232,7 +202,7 @@
     input {
       width: 100%;
       padding: 11px 14px;
-      background: rgba(2, 6, 23, 0.78);
+      background: rgba(2, 6, 23, 0.8);
       border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 10px;
       color: var(--text-main);
@@ -269,13 +239,13 @@
       color: #ffffff;
       background: linear-gradient(135deg, var(--accent), var(--accent-hover));
       box-shadow: 0 10px 24px rgba(16, 185, 129, 0.28);
-      transition: transform 0.15s ease, filter 0.2s ease;
       margin-top: 6px;
     }
 
-    .submit-btn:hover {
-      filter: brightness(1.06);
-      transform: translateY(-1px);
+    .submit-btn.amber {
+      color: #090d16;
+      background: linear-gradient(135deg, var(--admin-accent), var(--admin-hover));
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.28);
     }
 
     .status-box {
@@ -284,7 +254,7 @@
       border-radius: 9px;
       font-size: 13px;
       display: none;
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     .status-box.error {
@@ -301,13 +271,12 @@
       color: #6ee7b7;
     }
 
-    /* Separate User Trading Workspace */
     .workspace {
       display: none;
       max-width: 1140px;
       width: 100%;
       margin: 22px auto;
-      background: rgba(10, 17, 32, 0.88);
+      background: rgba(10, 17, 32, 0.9);
       border: 1px solid var(--border-subtle);
       border-radius: 18px;
       padding: 24px;
@@ -377,7 +346,7 @@
 
     .trade-box {
       display: grid;
-      grid-template-columns: 1.4fr 1fr;
+      grid-template-columns: 1.3fr 1fr;
       gap: 18px;
     }
 
@@ -420,13 +389,37 @@
 
     th, td {
       text-align: left;
-      padding: 9px 8px;
+      padding: 10px 8px;
       border-bottom: 1px solid rgba(148, 163, 184, 0.12);
     }
 
     th {
       color: var(--text-muted);
       font-weight: 600;
+    }
+
+    .status-badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+    }
+
+    .status-badge.suspended {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+    }
+
+    .toggle-user-btn {
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.14);
+      color: #fbbf24;
+      font-size: 12px;
+      cursor: pointer;
     }
 
     .footer-note {
@@ -467,72 +460,72 @@
         <span class="ticker-item"><strong>XAU/USD</strong> <span class="down">-0.31%</span></span>
         <span class="ticker-item"><strong>US100</strong> <span class="up">+1.19%</span></span>
       </div>
-      <a href="admin.html" class="admin-link-btn">Admin Panel &rarr;</a>
     </header>
 
+    <!-- Standard User Login Card -->
     <main id="userLoginSection" class="auth-container">
       <div class="card-header">
-        <div class="mode-pill">User Side Login</div>
-        <h1>GlobalTrade User Login</h1>
-        <p>Sign in with your trader credentials to access the GlobalTrade market terminal.</p>
+        <h1>GlobalTrade Login</h1>
+        <p>Sign in to access your GlobalTrade market account.</p>
       </div>
 
-      <form id="userLoginForm" onsubmit="handleUserLogin(event)">
+      <form onsubmit="handleUserLogin(event)">
         <div class="form-group">
-          <label for="userEmail">Trader Email or Username</label>
-          <input type="text" id="userEmail" required placeholder="user@globaltrade.io" />
+          <label for="userEmail">Email or Username</label>
+          <input type="text" id="userEmail" required autocomplete="username" placeholder="rimsharajpoot665@gmail.com" />
         </div>
 
         <div class="form-group">
           <label for="userPassword">Password</label>
           <div class="input-wrap">
-            <input type="password" id="userPassword" required placeholder="Enter password" />
-            <button type="button" class="toggle-pass" onclick="togglePass()">Show</button>
+            <input type="password" id="userPassword" required autocomplete="current-password" placeholder="Enter password" />
+            <button type="button" class="toggle-pass" onclick="togglePass('userPassword', this)">Show</button>
           </div>
         </div>
 
-        <button type="submit" class="submit-btn">Login to User Side</button>
+        <button type="submit" class="submit-btn">Login</button>
         <div id="userStatus" class="status-box" role="alert"></div>
       </form>
     </main>
 
-    <section id="userWorkspace" class="workspace" aria-label="GlobalTrade User Dashboard">
+    <!-- User Trading Workspace -->
+    <section id="userWorkspace" class="workspace" aria-label="GlobalTrade Workspace">
       <div class="ws-header">
         <div>
-          <h2>GlobalTrade User Terminal</h2>
-          <p id="loggedUserLabel">Signed in as Trader</p>
+          <h2>GlobalTrade Trading Workspace</h2>
+          <p id="loggedUserLabel">Signed in</p>
         </div>
         <button type="button" class="logout-btn" onclick="logoutUser()">Logout</button>
       </div>
 
       <div class="stats-grid">
         <div class="stat-card">
-          <span>Available Balance</span>
+          <span>Account Balance</span>
           <strong id="userBalance">$12,450.00</strong>
         </div>
         <div class="stat-card">
-          <span>Active Positions</span>
-          <strong id="activePosCount">2 Open</strong>
+          <span>Open Positions</span>
+          <strong>2 Active</strong>
         </div>
         <div class="stat-card">
           <span>Today's P&amp;L</span>
           <strong class="up">+$485.20</strong>
         </div>
         <div class="stat-card">
-          <span>Account Tier</span>
-          <strong>GlobalTrade Pro</strong>
+          <span>Platform</span>
+          <strong>GlobalTrade</strong>
         </div>
       </div>
 
       <div class="trade-box">
         <div class="panel-box">
-          <h3>Quick Order Ticket</h3>
+          <h3>Place Market Order</h3>
           <div class="form-group">
-            <label for="tradePair">Asset Pair</label>
+            <label for="tradePair">Market Pair</label>
             <input type="text" id="tradePair" value="BTC/USD" />
           </div>
           <div class="form-group">
-            <label for="tradeAmount">Amount (USD)</label>
+            <label for="tradeAmount">Order Size (USD)</label>
             <input type="number" id="tradeAmount" value="500" min="10" />
           </div>
           <div class="action-row">
@@ -543,7 +536,7 @@
         </div>
 
         <div class="panel-box">
-          <h3>Recent User Orders</h3>
+          <h3>Order Activity</h3>
           <table>
             <thead>
               <tr>
@@ -572,49 +565,203 @@
       </div>
     </section>
 
+    <!-- Hidden Backend Console (Accessible via #admin) -->
+    <main id="backendLoginSection" class="auth-container" style="display:none; border-color: rgba(245, 158, 11, 0.35);">
+      <div class="card-header">
+        <h1>Backend Console</h1>
+        <p>Authenticate to manage platform users and settings.</p>
+      </div>
+      <form onsubmit="handleBackendLogin(event)">
+        <div class="form-group">
+          <label for="opEmail">Operator Email</label>
+          <input type="text" id="opEmail" required placeholder="admin@globaltrade.io" />
+        </div>
+        <div class="form-group">
+          <label for="opPassword">Passcode</label>
+          <div class="input-wrap">
+            <input type="password" id="opPassword" required placeholder="Enter passcode" />
+            <button type="button" class="toggle-pass" onclick="togglePass('opPassword', this)">Show</button>
+          </div>
+        </div>
+        <button type="submit" class="submit-btn amber">Unlock Console</button>
+        <div id="opStatus" class="status-box" role="alert"></div>
+      </form>
+    </main>
+
+    <section id="backendWorkspace" class="workspace" style="border-color: rgba(245, 158, 11, 0.32);" aria-label="Backend Console">
+      <div class="ws-header">
+        <div>
+          <h2>GlobalTrade Backend Console</h2>
+          <p id="loggedOpLabel">Active session</p>
+        </div>
+        <button type="button" class="logout-btn" onclick="logoutBackend()">Lock Console</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span>Accounts</span>
+          <strong style="color:#fbbf24;">2</strong>
+        </div>
+        <div class="stat-card">
+          <span>24h Volume</span>
+          <strong style="color:#fbbf24;">$4.82M</strong>
+        </div>
+        <div class="stat-card">
+          <span>Service</span>
+          <strong style="color:#34d399;">Online</strong>
+        </div>
+        <div class="stat-card">
+          <span>Route</span>
+          <strong style="color:#fbbf24;">#admin</strong>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <h3>User Accounts</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Email</th>
+              <th>Balance</th>
+              <th>Status</th>
+              <th>Control</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Rimsha</td>
+              <td>rimsharajpoot665@gmail.com</td>
+              <td>$12,450.00</td>
+              <td><span class="status-badge">Active</span></td>
+              <td><button type="button" class="toggle-user-btn" onclick="toggleStatus(this)">Suspend</button></td>
+            </tr>
+            <tr>
+              <td>Trader</td>
+              <td>user@globaltrade.io</td>
+              <td>$10,000.00</td>
+              <td><span class="status-badge">Active</span></td>
+              <td><button type="button" class="toggle-user-btn" onclick="toggleStatus(this)">Suspend</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <footer class="footer-note">
-      GlobalTrade User Portal &bull; Demo login: <strong>user@globaltrade.io</strong> / <strong>User@123</strong>
+      GlobalTrade Live Market Portal
     </footer>
   </div>
 
   <script>
-    function togglePass() {
-      const inp = document.getElementById("userPassword");
-      const btn = document.querySelector(".toggle-pass");
+    const GT_USERS = [
+      { email: "rimsharajpoot665@gmail.com", username: "rimsharajpoot665", password: "Date0405", name: "Rimsha", balance: "$12,450.00" },
+      { email: "user@globaltrade.io", username: "trader", password: "User@123", name: "Trader", balance: "$10,000.00" }
+    ];
+
+    const OP_AUTH = {
+      email: "admin@globaltrade.io",
+      password: "Admin@123"
+    };
+
+    function isAdminHash() {
+      return window.location.hash.toLowerCase() === "#admin";
+    }
+
+    function syncRouteView() {
+      const adminHash = isAdminHash();
+      const opSession = (() => {
+        try { return JSON.parse(localStorage.getItem("gt_op_session") || "null"); } catch (_) { return null; }
+      })();
+      const userSession = (() => {
+        try { return JSON.parse(localStorage.getItem("gt_user_session") || "null"); } catch (_) { return null; }
+      })();
+
+      document.getElementById("userLoginSection").style.display = "none";
+      document.getElementById("userWorkspace").classList.remove("active");
+      document.getElementById("backendLoginSection").style.display = "none";
+      document.getElementById("backendWorkspace").classList.remove("active");
+
+      if (adminHash) {
+        if (opSession && opSession.email) {
+          document.getElementById("loggedOpLabel").textContent = "Signed in as " + opSession.email;
+          document.getElementById("backendWorkspace").classList.add("active");
+        } else {
+          document.getElementById("backendLoginSection").style.display = "block";
+        }
+      } else {
+        if (userSession && userSession.email) {
+          document.getElementById("loggedUserLabel").textContent = "Signed in as " + (userSession.name || userSession.email);
+          if (userSession.balance) document.getElementById("userBalance").textContent = userSession.balance;
+          document.getElementById("userWorkspace").classList.add("active");
+        } else {
+          document.getElementById("userLoginSection").style.display = "block";
+        }
+      }
+    }
+
+    function togglePass(inputId, btn) {
+      const inp = document.getElementById(inputId);
       const hide = inp.type === "password";
       inp.type = hide ? "text" : "password";
       btn.textContent = hide ? "Hide" : "Show";
     }
 
-    function showUserWorkspace(email) {
-      document.getElementById("userLoginSection").style.display = "none";
-      document.getElementById("userWorkspace").classList.add("active");
-      document.getElementById("loggedUserLabel").textContent = "Signed in as " + email + " (User Side)";
-    }
-
     function handleUserLogin(e) {
       e.preventDefault();
-      const email = document.getElementById("userEmail").value.trim();
+      const identifier = document.getElementById("userEmail").value.trim().toLowerCase();
       const password = document.getElementById("userPassword").value;
       const status = document.getElementById("userStatus");
 
-      if (email === "user@globaltrade.io" && password === "User@123") {
-        localStorage.setItem("gt_user_session", JSON.stringify({ email, role: "user" }));
+      let customUsers = [];
+      try { customUsers = JSON.parse(localStorage.getItem("gt_custom_users") || "[]"); } catch (_) {}
+
+      const matched = [...GT_USERS, ...customUsers].find(
+        (u) =>
+          (String(u.email || "").toLowerCase() === identifier ||
+            String(u.username || "").toLowerCase() === identifier) &&
+          String(u.password || "") === password
+      );
+
+      if (matched) {
+        const sessionObj = { email: matched.email, name: matched.name || matched.email, balance: matched.balance || "$10,000.00" };
+        localStorage.setItem("gt_user_session", JSON.stringify(sessionObj));
         status.className = "status-box success";
-        status.textContent = "User login successful. Opening User Terminal...";
-        setTimeout(() => showUserWorkspace(email), 450);
+        status.textContent = "Login successful. Loading workspace...";
+        setTimeout(syncRouteView, 300);
       } else {
         status.className = "status-box error";
-        status.textContent = "Invalid User credentials. Use user@globaltrade.io / User@123";
+        status.textContent = "Invalid email/username or password.";
       }
     }
 
     function logoutUser() {
       localStorage.removeItem("gt_user_session");
-      document.getElementById("userWorkspace").classList.remove("active");
-      document.getElementById("userLoginSection").style.display = "block";
       document.getElementById("userStatus").className = "status-box";
-      document.getElementById("userStatus").textContent = "";
+      syncRouteView();
+    }
+
+    function handleBackendLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById("opEmail").value.trim().toLowerCase();
+      const password = document.getElementById("opPassword").value;
+      const status = document.getElementById("opStatus");
+
+      if (email === OP_AUTH.email.toLowerCase() && password === OP_AUTH.password) {
+        localStorage.setItem("gt_op_session", JSON.stringify({ email }));
+        status.className = "status-box success";
+        status.textContent = "Authenticated.";
+        setTimeout(syncRouteView, 250);
+      } else {
+        status.className = "status-box error";
+        status.textContent = "Invalid credentials.";
+      }
+    }
+
+    function logoutBackend() {
+      localStorage.removeItem("gt_op_session");
+      document.getElementById("opStatus").className = "status-box";
+      syncRouteView();
     }
 
     function placeOrder(side) {
@@ -624,32 +771,24 @@
       const msg = document.getElementById("orderMsg");
 
       const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td>${pair}</td>
-        <td class="${side === "BUY" ? "up" : "down"}">${side}</td>
-        <td>$${amt}</td>
-        <td>Filled</td>
-      `;
+      tr.innerHTML = `<td>${pair}</td><td class="${side === "BUY" ? "up" : "down"}">${side}</td><td>$${amt}</td><td>Filled</td>`;
       tbody.prepend(tr);
 
       msg.className = "status-box success";
-      msg.textContent = `${side} order for $${amt} on ${pair} executed.`;
+      msg.textContent = `${side} order for $${amt} on ${pair} placed.`;
     }
 
-    // Restore user session if already logged in on user side
-    (function checkSession() {
-      const raw = localStorage.getItem("gt_user_session");
-      if (raw) {
-        try {
-          const data = JSON.parse(raw);
-          if (data && data.role === "user" && data.email) {
-            showUserWorkspace(data.email);
-          }
-        } catch (_) {}
-      }
-    })();
+    function toggleStatus(btn) {
+      const badge = btn.closest("tr").querySelector(".status-badge");
+      const isSuspended = badge.classList.toggle("suspended");
+      badge.textContent = isSuspended ? "Suspended" : "Active";
+      btn.textContent = isSuspended ? "Activate" : "Suspend";
+    }
 
-    // Animated Candlestick Background
+    window.addEventListener("hashchange", syncRouteView);
+    syncRouteView();
+
+    // Animated Candlestick Chart Background
     (function initCandles() {
       const canvas = document.getElementById("candleCanvas");
       const ctx = canvas.getContext("2d");
